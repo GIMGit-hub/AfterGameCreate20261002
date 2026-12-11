@@ -24,7 +24,8 @@ public class SlotMachine : MonoBehaviour
     [Header("’Š‘I")]
     [SerializeField, Range(0f, 1f)] float hitChance = 0.15f;
     [SerializeField] int payoutPerNumber = 10;
-    [SerializeField] bool launchBallAfterSpin = true;
+    //[SerializeField] bool launchBallAfterSpin = true;
+    [SerializeField] bool launchBallOnHit = true;
 
     Vector3 shownPos, hiddenPos;
     int pending;
@@ -102,11 +103,14 @@ public class SlotMachine : MonoBehaviour
         for (int i = 0; i < reels.Length; i++) reels[i].text = result[i].ToString();
 
         bool hit = result[0] == result[1] && result[1] == result[2];
-        if (hit && CoinEventSpawner.Instance != null)
-            CoinEventSpawner.Instance.Spawn(result[0] * payoutPerNumber);
+        if (hit)
+        {
+            if (CoinEventSpawner.Instance != null)
+                CoinEventSpawner.Instance.Spawn(result[0] * payoutPerNumber);
 
-        if (launchBallAfterSpin && SlotBallManager.Instance != null)
-            SlotBallManager.Instance.LaunchRandom();
+            if (launchBallOnHit && SlotBallManager.Instance != null)
+                SlotBallManager.Instance.LaunchRandom();
+        }
 
         if (hit)
         {
